@@ -5,7 +5,9 @@
 @section('content')
     <h1>Daftar Surat Masuk</h1>
 
-    <a href="{{ route('surat-masuk.create') }}">+ Tambah Surat</a>
+    @can('manage-letters')
+        <a href="{{ route('surat-masuk.create') }}">+ Tambah Surat</a>
+    @endcan
 
     @if (session('success'))
         <p style="color:green">{{ session('success') }}</p>
@@ -35,18 +37,21 @@
                         <a href="{{ route('surat-masuk.show', $surat->id) }}">
                             Detail
                         </a>
-                        <a href="{{ route('surat-masuk.edit', $surat->id) }}">
-                            Edit
-                        </a>
-                        <form action="{{ route('surat-masuk.destroy', $surat->id) }}"
-                              method="POST" style="display: inline">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit"
-                                    onclick="return confirm('Hapus surat ini?')">
-                                Hapus
-                            </button>
-                        </form>
+
+                        @can('manage-letters')
+                            <a href="{{ route('surat-masuk.edit', $surat->id) }}">
+                                Edit
+                            </a>
+                            <form action="{{ route('surat-masuk.destroy', $surat->id) }}"
+                                  method="POST" style="display: inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        onclick="return confirm('Hapus surat ini?')">
+                                    Hapus
+                                </button>
+                            </form>
+                        @endcan
                     </td>
                 </tr>
             @empty
