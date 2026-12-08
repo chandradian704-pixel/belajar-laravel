@@ -13,6 +13,22 @@
         <p style="color:green">{{ session('success') }}</p>
     @endif
 
+    <form method="GET" action="{{ route('surat-masuk.index') }}">
+        <input type="text" name="q" value="{{ request('q') }}"
+            placeholder="Nomor, pengirim, atau perihal">
+        <select name="category_id">
+            <option value="">Semua kategori</option>
+            @foreach ($categories as $kategori)
+                <option value="{{ $kategori->id }}"
+                    @selected(request('category_id') == $kategori->id)>
+                    {{ $kategori->nama }}
+                </option>
+            @endforeach
+        </select>
+        <button type="submit">Cari / Filter</button>
+        <a href="{{ route('surat-masuk.index') }}">Reset</a>
+    </form>
+
     <table border="1" cellpadding="8">
         <thead>
             <tr>
@@ -21,6 +37,7 @@
                 <th>Tanggal</th>
                 <th>Pengirim</th>
                 <th>Perihal</th>
+                <th>Kategori</th>
                 <th>Aksi</th>
             </tr>
         </thead>
@@ -33,6 +50,7 @@
                     <td>{{ $surat->tanggal }}</td>
                     <td>{{ $surat->pengirim }}</td>
                     <td>{{ $surat->perihal }}</td>
+                    <td>{{ $surat->category?->nama ?? 'Tanpa kategori' }}</td>
                     <td>
                         <a href="{{ route('surat-masuk.show', $surat->id) }}">
                             Detail
@@ -56,9 +74,19 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6">Belum ada surat masuk.</td>
+                    <td colspan="7">Belum ada surat masuk.</td>
                 </tr>
             @endforelse
         </tbody>
     </table>
+
+    <div>
+        @if ($suratMasuk->previousPageUrl())
+            <a href="{{ $suratMasuk->previousPageUrl() }}">Sebelumnya</a>
+        @endif
+        Halaman {{ $suratMasuk->currentPage() }} dari {{ $suratMasuk->lastPage() }}
+        @if ($suratMasuk->nextPageUrl())
+            <a href="{{ $suratMasuk->nextPageUrl() }}">Berikutnya</a>
+        @endif
+    </div>
 @endsection
